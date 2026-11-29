@@ -60,15 +60,15 @@ export const AdminApiUsagePage: React.FC = () => {
 
         <button
           onClick={fetchUsage}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1a1b1e] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl liquid-glass text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/10 transition-all self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#F05A3C]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-sky-500' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
 
       {/* Filter Header */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-wrap items-center gap-3 justify-between">
+      <div className="p-4 rounded-2xl liquid-glass flex flex-wrap items-center gap-3 justify-between">
         <div className="flex items-center space-x-2">
           {[
             { label: 'Today', val: 1 },
@@ -81,7 +81,7 @@ export const AdminApiUsagePage: React.FC = () => {
               onClick={() => setDays(item.val)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
                 days === item.val
-                  ? 'bg-[#171717] dark:bg-white text-white dark:text-slate-900 shadow-sm'
+                  ? 'bg-sky-500/10 border border-sky-500/30 text-sky-500 dark:text-sky-400 font-semibold shadow-sm'
                   : 'bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10'
               }`}
             >
@@ -94,7 +94,7 @@ export const AdminApiUsagePage: React.FC = () => {
           <select
             value={provider}
             onChange={(e) => setProvider(e.target.value)}
-            className="px-3 py-1.5 text-xs bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#F05A3C]"
+            className="px-3 py-1.5 text-xs liquid-glass-input rounded-xl text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="">All Providers</option>
             <option value="anthropic">Anthropic</option>
@@ -107,17 +107,17 @@ export const AdminApiUsagePage: React.FC = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <span className="text-xs text-slate-400 font-medium">Total API Invocations</span>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-2">
+          <div className="text-2xl font-bold font-sans text-slate-900 dark:text-white mt-2">
             {formatNumber(data?.summary?.totalRequests || 0)}
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">In selected period ({days}d)</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <span className="text-xs text-slate-400 font-medium">Total Tokens Consumed</span>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-2">
+          <div className="text-2xl font-bold font-sans text-slate-900 dark:text-white mt-2">
             {formatNumber(data?.summary?.totalTokens || 0)}
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">
@@ -125,17 +125,17 @@ export const AdminApiUsagePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <span className="text-xs text-slate-400 font-medium">Average Roundtrip Latency</span>
-          <div className="text-2xl font-bold font-display text-emerald-500 mt-2">
+          <div className="text-2xl font-bold font-sans text-emerald-500 mt-2">
             ~{Math.round(data?.summary?.avgLatencyMs || 250)}ms
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">Global streaming & inference</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <span className="text-xs text-slate-400 font-medium">Total Provider Cost</span>
-          <div className="text-2xl font-bold font-display text-[#F05A3C] mt-2">
+          <div className="text-2xl font-bold font-sans text-cyan-400 mt-2">
             {formatCost(data?.summary?.costUsd || 0)}
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">Upstream API compute fees</div>
@@ -143,15 +143,15 @@ export const AdminApiUsagePage: React.FC = () => {
       </div>
 
       {/* Live Request Stream / Record History */}
-      <div className="rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-slate-200/80 dark:border-white/5 flex items-center justify-between">
+      <div className="rounded-2xl liquid-glass-card overflow-hidden">
+        <div className="p-4 border-b border-slate-200/50 dark:border-white/10 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">Recent Usage Invocations</h2>
           <span className="text-xs text-slate-400 font-mono">Real PostgreSQL Records</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-black/30 border-b border-slate-200/80 dark:border-white/5 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+            <thead className="bg-slate-500/5 dark:bg-black/30 border-b border-slate-200/50 dark:border-white/10 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Time</th>
                 <th className="py-3 px-4">Model & Provider</th>
@@ -165,7 +165,7 @@ export const AdminApiUsagePage: React.FC = () => {
               {loading && !data ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400 font-mono">
-                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#F05A3C]" />
+                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-sky-500" />
                     Loading API records...
                   </td>
                 </tr>

@@ -169,7 +169,7 @@ export const AdminLoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@supermind.ai"
-                  className="w-full pl-10 pr-4 py-2.5 liquid-glass-input rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-[#F05A3C] transition-all font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 liquid-glass-input rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-sky-500 transition-all font-mono"
                 />
               </div>
             </div>

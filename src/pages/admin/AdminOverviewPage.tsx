@@ -51,7 +51,7 @@ export const AdminOverviewPage: React.FC = () => {
   if (loading && !kpis) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <RefreshCw className="w-8 h-8 text-[#F05A3C] animate-spin" />
+        <RefreshCw className="w-8 h-8 text-sky-500 animate-spin" />
         <span className="text-xs font-mono text-slate-400">Loading Live Admin Intelligence...</span>
       </div>
     );

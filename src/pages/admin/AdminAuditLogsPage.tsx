@@ -36,9 +36,9 @@ export const AdminAuditLogsPage: React.FC = () => {
   }, [actionFilter]);
 
   const getActionColor = (action: string) => {
-    if (action.includes('ROLE')) return 'bg-blue-500/10 text-blue-500 border-blue-500/20';
+    if (action.includes('ROLE')) return 'bg-sky-500/10 text-sky-400 border-sky-500/20';
     if (action.includes('STATUS') || action.includes('SUSPEND')) return 'bg-red-500/10 text-red-500 border-red-500/20';
-    if (action.includes('MODEL')) return 'bg-[#F05A3C]/10 text-[#F05A3C] border-[#F05A3C]/20';
+    if (action.includes('MODEL')) return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
     return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
   };
 
@@ -47,7 +47,7 @@ export const AdminAuditLogsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold font-sans text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             Administrative Audit Ledger
             <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
               IMMUTABLE
@@ -60,21 +60,21 @@ export const AdminAuditLogsPage: React.FC = () => {
 
         <button
           onClick={fetchLogs}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1a1b1e] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl liquid-glass text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/10 transition-all self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#F05A3C]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-sky-500' : ''}`} />
           <span>Refresh Ledger</span>
         </button>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm flex items-center justify-between">
+      <div className="p-4 rounded-2xl liquid-glass flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <Filter className="w-4 h-4 text-slate-400" />
           <select
             value={actionFilter}
             onChange={(e) => setActionFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-[#F05A3C]"
+            className="px-3 py-1.5 text-xs liquid-glass-input rounded-xl text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-500"
           >
             <option value="">All Administrative Actions</option>
             <option value="UPDATE_USER_ROLE">UPDATE_USER_ROLE</option>
@@ -89,10 +89,10 @@ export const AdminAuditLogsPage: React.FC = () => {
       </div>
 
       {/* Logs Table */}
-      <div className="rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm overflow-hidden">
+      <div className="rounded-2xl liquid-glass-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-black/30 border-b border-slate-200/80 dark:border-white/5 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+            <thead className="bg-slate-500/5 dark:bg-black/30 border-b border-slate-200/50 dark:border-white/10 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Operator</th>
@@ -106,7 +106,7 @@ export const AdminAuditLogsPage: React.FC = () => {
               {loading && logs.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 text-center text-slate-400 font-mono">
-                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-[#F05A3C]" />
+                    <RefreshCw className="w-5 h-5 animate-spin mx-auto mb-2 text-sky-500" />
                     Reading audit ledger...
                   </td>
                 </tr>

@@ -52,23 +52,23 @@ export const AdminBillingPage: React.FC = () => {
 
         <button
           onClick={fetchBilling}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1a1b1e] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl liquid-glass text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/10 transition-all self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#F05A3C]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-sky-500' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
 
       {/* Financial Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">Monthly Recurring Revenue (MRR)</span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-3">
+          <div className="text-2xl font-bold font-sans text-slate-900 dark:text-white mt-3">
             {formatCurrency(billingData?.financials?.monthlyRevenue || 0)}
           </div>
           <div className="text-[10px] text-emerald-500 font-mono mt-2 flex items-center gap-1">
@@ -76,14 +76,14 @@ export const AdminBillingPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">Provider Compute Cost (30d)</span>
-            <div className="p-2 rounded-xl bg-[#F05A3C]/10 text-[#F05A3C]">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500">
               <CreditCard className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-3">
+          <div className="text-2xl font-bold font-sans text-slate-900 dark:text-white mt-3">
             {formatCurrency(billingData?.financials?.providerCost30d || 0)}
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">
@@ -91,14 +91,14 @@ export const AdminBillingPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">Estimated Gross Margin</span>
-            <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500">
+            <div className="p-2 rounded-xl bg-sky-500/10 text-sky-500">
               <PieChart className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold font-display text-emerald-500 mt-3">
+          <div className="text-2xl font-bold font-sans text-emerald-500 mt-3">
             {formatCurrency(billingData?.financials?.estimatedGrossProfit || 0)}
           </div>
           <div className="text-[10px] text-slate-400 font-mono mt-2">
@@ -120,7 +120,7 @@ export const AdminBillingPage: React.FC = () => {
             return (
               <div
                 key={plan.id}
-                className="p-5 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-col justify-between"
+                className="p-5 rounded-2xl liquid-glass-card hover:border-sky-500/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">

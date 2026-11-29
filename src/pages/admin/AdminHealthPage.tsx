@@ -62,9 +62,9 @@ export const AdminHealthPage: React.FC = () => {
 
         <button
           onClick={fetchHealth}
-          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#1a1b1e] border border-slate-200 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all self-start sm:self-auto"
+          className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl liquid-glass text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/10 transition-all self-start sm:self-auto"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#F05A3C]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-sky-500' : ''}`} />
           <span>Refresh Diagnostics</span>
         </button>
       </div>
@@ -72,10 +72,10 @@ export const AdminHealthPage: React.FC = () => {
       {/* Main Diagnostics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Card 1: Core Node.js Daemon */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-6 rounded-2xl liquid-glass-card">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-bold text-slate-900 dark:text-white uppercase font-mono tracking-wider flex items-center gap-2">
-              <Server className="w-4 h-4 text-blue-500" /> Backend Daemon
+              <Server className="w-4 h-4 text-sky-500" /> Backend Daemon
             </span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-semibold">
               RUNNING
@@ -105,7 +105,7 @@ export const AdminHealthPage: React.FC = () => {
         </div>
 
         {/* Card 2: PostgreSQL Database */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-6 rounded-2xl liquid-glass-card">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-bold text-slate-900 dark:text-white uppercase font-mono tracking-wider flex items-center gap-2">
               <Database className="w-4 h-4 text-emerald-500" /> PostgreSQL DB
@@ -136,12 +136,12 @@ export const AdminHealthPage: React.FC = () => {
         </div>
 
         {/* Card 3: Memory Footprint */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#141518] border border-slate-200/80 dark:border-white/5 shadow-sm">
+        <div className="p-6 rounded-2xl liquid-glass-card">
           <div className="flex items-center justify-between mb-4">
             <span className="text-xs font-bold text-slate-900 dark:text-white uppercase font-mono tracking-wider flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[#F05A3C]" /> Memory Allocation
+              <Cpu className="w-4 h-4 text-cyan-400" /> Memory Allocation
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 font-semibold">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 font-semibold">
               STABLE
             </span>
           </div>
@@ -156,7 +156,7 @@ export const AdminHealthPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-100 dark:bg-white/5 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#F05A3C] h-full rounded-full transition-all"
+                  className="bg-sky-500 h-full rounded-full transition-all"
                   style={{
                     width: `${Math.min(
                       Math.round(((health?.memory?.heapUsedMb || 64) / (health?.memory?.heapTotalMb || 128)) * 100),
