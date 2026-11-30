@@ -1,9 +1,10 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, HttpException, HttpStatus } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { SupervisorService } from '../supervisor/supervisor.service';
 import { MessagesService } from '../messages/messages.service';
 import { UsageService } from '../usage/usage.service';
 import { ChatPromptDto } from './dto/chat-prompt.dto';
+import { TIER_TOKEN_LIMITS } from '../payments/payments.types';
 
 @Injectable()
 export class ChatService {
@@ -19,6 +20,29 @@ export class ChatService {
     if (!prompt) {
       throw new BadRequestException('Prompt message cannot be empty or whitespace only');
     }
+
+    // 0. Verify Tier Reasoning Quota Limit
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        tier: true,
+        tokensUsed: true,
+        creditWallet: { select: { balance: true } },
+      },
+    });
+
+    const tierKey = (user?.tier || 'FREE_TRIAL').toUpperCase();
+    const tierBudget = TIER_TOKEN_LIMITS[tierKey] || 100_000;
+    const extraTokens = user?.creditWallet?.balance || 0;
+    const totalAllowed = tierBudget + extraTokens;
+
+    if ((user?.tokensUsed || 0) >= totalAllowed) {
+      throw new HttpException(
+        `Monthly reasoning quota exceeded for ${tierKey} Tier (${totalAllowed.toLocaleString()} tokens). Please upgrade your subscription tier in Billing to continue.`,
+        HttpStatus.PAYMENT_REQUIRED,
+      );
+    }
+
     let conversationId = dto.conversationId;
     let conversation;
 

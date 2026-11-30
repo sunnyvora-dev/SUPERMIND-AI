@@ -4,6 +4,13 @@ export type PaymentOrderType = 'SUBSCRIPTION' | 'CREDIT_PACK';
 
 export type BillingCycle = 'MONTHLY' | 'ANNUAL';
 
+export const TIER_TOKEN_LIMITS: Record<string, number> = {
+  FREE_TRIAL: 100_000,
+  STARTER: 500_000,
+  PRO: 5_000_000,
+  ENTERPRISE: 50_000_000,
+};
+
 export interface SubscriptionPlanDefinition {
   id: string;
   name: string;
