@@ -853,10 +853,10 @@ export const LandingPage: React.FC = () => {
               </ul>
             </div>
             <button
-              onClick={() => navigate('/register')}
-              className="w-full py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-medium transition-all min-h-[44px]"
+              onClick={() => navigate(isAuthenticated ? '/billing' : '/register')}
+              className="w-full py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-medium transition-all min-h-[44px] cursor-pointer"
             >
-              Choose Starter
+              {isAuthenticated ? 'Upgrade to Starter' : 'Choose Starter'}
             </button>
           </div>
 
@@ -876,10 +876,10 @@ export const LandingPage: React.FC = () => {
               </ul>
             </div>
             <button
-              onClick={() => navigate('/register')}
-              className="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black text-xs font-bold transition-all shadow-md shadow-cyan-500/20 min-h-[44px]"
+              onClick={() => navigate(isAuthenticated ? '/billing' : '/register')}
+              className="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black text-xs font-bold transition-all shadow-md shadow-cyan-500/20 min-h-[44px] cursor-pointer"
             >
-              Start With Free Trial
+              {isAuthenticated ? 'Upgrade to Pro' : 'Start With Free Trial'}
             </button>
           </div>
 
@@ -895,10 +895,10 @@ export const LandingPage: React.FC = () => {
               </ul>
             </div>
             <button
-              onClick={() => navigate('/register')}
-              className="w-full py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-medium transition-all min-h-[44px]"
+              onClick={() => navigate(isAuthenticated ? '/billing' : '/register')}
+              className="w-full py-3 px-4 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-medium transition-all min-h-[44px] cursor-pointer"
             >
-              Contact Enterprise
+              {isAuthenticated ? 'Get Enterprise' : 'Contact Enterprise'}
             </button>
           </div>
         </div>
