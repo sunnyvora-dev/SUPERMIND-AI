@@ -12,6 +12,7 @@ interface AuthContextType {
   loginWithPhone: (phone: string) => Promise<User>;
   register: (name: string, email: string, pass: string) => Promise<User>;
   updateProfile: (data: Partial<User>) => Promise<User>;
+  refreshUser: () => Promise<User | null>;
   logout: () => Promise<void>;
 }
 
@@ -87,6 +88,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return u;
   };
 
+  const refreshUser = async () => {
+    try {
+      const u = await authService.getCurrentUser();
+      setUser(u);
+      return u;
+    } catch {
+      return null;
+    }
+  };
+
   const logout = async () => {
     await authService.logout();
     setUser(null);
@@ -105,6 +116,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loginWithPhone,
         register,
         updateProfile,
+        refreshUser,
         logout,
       }}
     >

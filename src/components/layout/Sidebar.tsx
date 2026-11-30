@@ -10,6 +10,7 @@ import {
   FileText, 
   Image as ImageIcon, 
   BarChart2, 
+  CreditCard,
   Star, 
   Settings, 
   HelpCircle, 
@@ -31,6 +32,7 @@ export const Sidebar: React.FC = () => {
     { label: 'Documents', path: '/documents', icon: FileText },
     { label: 'Images', path: '/images', icon: ImageIcon },
     { label: 'Analytics', path: '/analytics', icon: BarChart2 },
+    { label: 'Billing & Plans', path: '/billing', icon: CreditCard },
   ];
 
   const favorites = conversations.filter((c) => c.favorite);

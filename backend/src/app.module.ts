@@ -21,6 +21,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
 import { UsageModule } from './usage/usage.module';
 import { HealthModule } from './health/health.module';
 import { AdminModule } from './admin/admin.module';
+import { PaymentsModule } from './payments/payments.module';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 
 @Module({
@@ -49,6 +50,7 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
     UsageModule,
     HealthModule,
     AdminModule,
+    PaymentsModule,
   ],
   providers: [
     {

@@ -307,6 +307,50 @@ class AdminApiClient {
     return this.request<any>('/billing');
   }
 
+  async getAdminPayments(params: {
+    page?: number;
+    limit?: number;
+    status?: string;
+    provider?: string;
+    search?: string;
+  } = {}): Promise<any> {
+    const query = new URLSearchParams();
+    if (params.page) query.set('page', String(params.page));
+    if (params.limit) query.set('limit', String(params.limit));
+    if (params.status) query.set('status', params.status);
+    if (params.provider) query.set('provider', params.provider);
+    if (params.search) query.set('search', params.search);
+    const qs = query.toString();
+
+    // Call /api/payments/admin/orders directly
+    const token = authService.getToken();
+    const res = await fetch(`/api/payments/admin/orders${qs ? `?${qs}` : ''}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+    if (!res.ok) throw new Error('Failed to fetch admin payments');
+    return res.json();
+  }
+
+  async refundAdminOrder(orderId: string, reason?: string): Promise<any> {
+    const token = authService.getToken();
+    const res = await fetch(`/api/payments/admin/orders/${orderId}/refund`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ reason }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || 'Refund failed');
+    }
+    return res.json();
+  }
+
   async getSettings(): Promise<any> {
     return this.request<any>('/settings');
   }

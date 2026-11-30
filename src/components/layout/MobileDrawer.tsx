@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useChat } from '../../context/ChatContext';
 import { useAuth } from '../../context/AuthContext';
-import { X, Plus, Home, MessageSquare, History, FileText, Image as ImageIcon, BarChart2, Settings, HelpCircle, ShieldAlert, LogOut } from 'lucide-react';
+import { X, Plus, Home, MessageSquare, History, FileText, Image as ImageIcon, BarChart2, CreditCard, Settings, HelpCircle, ShieldAlert, LogOut } from 'lucide-react';
 
 export const MobileDrawer: React.FC = () => {
   const navigate = useNavigate();
@@ -18,6 +18,7 @@ export const MobileDrawer: React.FC = () => {
     { label: 'Documents', path: '/documents', icon: FileText },
     { label: 'Images', path: '/images', icon: ImageIcon },
     { label: 'Analytics', path: '/analytics', icon: BarChart2 },
+    { label: 'Billing & Plans', path: '/billing', icon: CreditCard },
     { label: 'Settings', path: '/settings', icon: Settings },
     { label: 'Help', path: '/help', icon: HelpCircle },
     ...(user?.role && ['SUPER_ADMIN', 'ADMIN', 'SUPPORT', 'FINANCE', 'VIEWER'].includes(user.role)

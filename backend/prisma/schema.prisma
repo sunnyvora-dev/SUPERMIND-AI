@@ -32,8 +32,197 @@ model User {
   images        Image[]
   usageRecords  UsageRecord[]
   documents     Document[]
+  paymentOrders PaymentOrder[]
+  paymentTransactions PaymentTransaction[]
+  subscription  UserSubscription?
+  creditWallet  UserCreditWallet?
+  creditTransactions CreditTransaction[]
+  invoices      Invoice[]
+  refunds       Refund[]
 
   @@map("users")
+}
+
+model PaymentOrder {
+  id              String               @id @default(uuid())
+  orderNumber     String               @unique
+  userId          String
+  provider        String               // RAZORPAY, CASHFREE, STRIPE
+  gatewayOrderId  String?
+  type            String               // SUBSCRIPTION, CREDIT_PACK
+  planId          String?              // STARTER, PRO, ENTERPRISE
+  billingCycle    String?              @default("MONTHLY") // MONTHLY, ANNUAL
+  creditAmount    Int?                 // tokens amount if credit pack
+  amount          Float                // in standard currency units (e.g. 799.00)
+  currency        String               @default("INR")
+  status          String               @default("PENDING") // PENDING, PAID, FAILED, CANCELLED, REFUNDED
+  idempotencyKey  String?              @unique
+  metadata        String?              // JSON stringified metadata
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions    PaymentTransaction[]
+  invoice         Invoice?
+  refunds         Refund[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([orderNumber])
+  @@map("payment_orders")
+}
+
+model PaymentTransaction {
+  id               String       @id @default(uuid())
+  orderId          String
+  userId           String
+  provider         String       // RAZORPAY, CASHFREE, STRIPE
+  gatewayPaymentId String?      @unique
+  gatewaySignature String?
+  amount           Float
+  currency         String       @default("INR")
+  status           String       @default("SUCCESS") // SUCCESS, FAILED, REFUNDED
+  paymentMethod    String?      // UPI, CARD, NETBANKING, WALLET
+  errorMessage     String?
+  rawResponse      String?      // JSON stringified gateway response
+  createdAt        DateTime     @default(now())
+  order            PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([orderId])
+  @@map("payment_transactions")
+}
+
+model PaymentWebhookEvent {
+  id           String   @id @default(uuid())
+  provider     String   // RAZORPAY, CASHFREE, STRIPE
+  eventId      String   @unique
+  eventType    String
+  payload      String   // JSON stringified payload
+  status       String   @default("PROCESSED") // PROCESSED, FAILED, IGNORED
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  @@index([provider])
+  @@index([eventType])
+  @@map("payment_webhook_events")
+}
+
+model UserSubscription {
+  id                    String   @id @default(uuid())
+  userId                String   @unique
+  planId                String   // FREE_TRIAL, STARTER, PRO, ENTERPRISE
+  status                String   @default("ACTIVE") // ACTIVE, CANCELLED, EXPIRED, PAST_DUE
+  billingCycle          String   @default("MONTHLY") // MONTHLY, ANNUAL
+  currentPeriodStart    DateTime @default(now())
+  currentPeriodEnd      DateTime
+  cancelAtPeriodEnd     Boolean  @default(false)
+  gatewaySubscriptionId String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([status])
+  @@map("user_subscriptions")
+}
+
+model UserCreditWallet {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  balance           Int      @default(0) // Extra purchased bonus/pack tokens
+  lifetimePurchased Int      @default(0)
+  lifetimeUsed      Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_credit_wallets")
+}
+
+model CreditTransaction {
+  id           String   @id @default(uuid())
+  userId       String
+  type         String   // PURCHASE, USAGE, REFUND, BONUS
+  amount       Int      // positive for credit, negative for debit
+  balanceAfter Int
+  referenceId  String?  // orderId, usageRecordId
+  description  String?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@map("credit_transactions")
+}
+
+model Invoice {
+  id             String       @id @default(uuid())
+  invoiceNumber  String       @unique
+  orderId        String       @unique
+  userId         String
+  customerName   String
+  customerEmail  String
+  customerGstin  String?
+  businessName   String       @default("SuperMind AI Technologies Pvt Ltd")
+  businessGstin  String?      @default("27AABCS1429B1Z")
+  subtotal       Float
+  taxAmount      Float
+  taxRatePercent Float        @default(18.0)
+  totalAmount    Float
+  currency       String       @default("INR")
+  status         String       @default("PAID") // PAID, VOID, REFUNDED
+  notes          String?
+  createdAt      DateTime     @default(now())
+  order          PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([invoiceNumber])
+  @@map("invoices")
+}
+
+model Refund {
+  id               String       @id @default(uuid())
+  orderId          String
+  transactionId    String?
+  userId           String
+  gatewayRefundId  String?
+  amount           Float
+  currency         String       @default("INR")
+  reason           String?
+  status           String       @default("COMPLETED") // PENDING, COMPLETED, FAILED
+  createdById      String?      // Admin user ID
+  createdAt        DateTime     @default(now())
+  order            PaymentOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([orderId])
+  @@map("refunds")
+}
+
+model AuditLog {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId    String   @map("actor_id") @db.VarChar(255)
+  actorEmail String   @map("actor_email") @db.VarChar(255)
+  action     String   @db.VarChar(100)
+  targetType String?  @map("target_type") @db.VarChar(100)
+  targetId   String?  @map("target_id") @db.VarChar(255)
+  details    Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(100)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model PlatformSetting {
+  key       String   @id @db.VarChar(100)
+  value     Json
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("platform_settings")
 }
 
 model Conversation {

@@ -24,8 +24,13 @@ async function bootstrap() {
   // Global Prefix for REST endpoints: /api
   app.setGlobalPrefix('api');
 
-  // Hardened payload limit for standard JSON endpoints (2 MB to prevent memory exhaustion DoS)
-  app.use(express.json({ limit: '2mb' }));
+  // Hardened payload limit with rawBody retention for webhook cryptographic signatures
+  app.use(express.json({
+    limit: '2mb',
+    verify: (req: any, _res, buf) => {
+      req.rawBody = buf;
+    },
+  }));
   app.use(express.urlencoded({ limit: '2mb', extended: true }));
 
   // Static Assets Serving for Uploads and Generated Images (/uploads)
