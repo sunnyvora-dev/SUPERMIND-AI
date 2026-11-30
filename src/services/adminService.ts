@@ -322,9 +322,9 @@ class AdminApiClient {
     if (params.search) query.set('search', params.search);
     const qs = query.toString();
 
-    // Call /api/payments/admin/orders directly
+    // Call payments admin endpoints directly
     const token = authService.getToken();
-    const res = await fetch(`/api/payments/admin/orders${qs ? `?${qs}` : ''}`, {
+    const res = await fetch(`${API_CONFIG.BASE_URL}/payments/admin/orders${qs ? `?${qs}` : ''}`, {
       headers: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -336,7 +336,7 @@ class AdminApiClient {
 
   async refundAdminOrder(orderId: string, reason?: string): Promise<any> {
     const token = authService.getToken();
-    const res = await fetch(`/api/payments/admin/orders/${orderId}/refund`, {
+    const res = await fetch(`${API_CONFIG.BASE_URL}/payments/admin/orders/${orderId}/refund`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

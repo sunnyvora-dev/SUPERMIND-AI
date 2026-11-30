@@ -21,6 +21,8 @@ import {
   CreditPackItem,
   BillingOverviewResponse,
   InvoiceDetail,
+  DEFAULT_PLANS,
+  DEFAULT_CREDIT_PACKS,
 } from '../services/paymentService';
 import { CheckoutModal } from '../components/billing/CheckoutModal';
 import { InvoiceModal } from '../components/billing/InvoiceModal';
@@ -31,11 +33,12 @@ export const BillingPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'plans' | 'credits' | 'invoices' | 'settings'>('plans');
   const [billingCycle, setBillingCycle] = useState<'MONTHLY' | 'ANNUAL'>('ANNUAL');
 
-  const [plans, setPlans] = useState<PlanItem[]>([]);
-  const [creditPacks, setCreditPacks] = useState<CreditPackItem[]>([]);
+  // Initialize with DEFAULT_PLANS & DEFAULT_CREDIT_PACKS so plans are ALWAYS visible
+  const [plans, setPlans] = useState<PlanItem[]>(DEFAULT_PLANS);
+  const [creditPacks, setCreditPacks] = useState<CreditPackItem[]>(DEFAULT_CREDIT_PACKS);
   const [billingOverview, setBillingOverview] = useState<BillingOverviewResponse | null>(null);
   const [invoices, setInvoices] = useState<InvoiceDetail[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   // Modal States
   const [checkoutProduct, setCheckoutProduct] = useState<{
@@ -53,18 +56,25 @@ export const BillingPage: React.FC = () => {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [plansData, overviewData, invoicesData] = await Promise.all([
-        paymentService.getPlans(),
-        paymentService.getMyBilling(),
-        paymentService.getMyInvoices(),
-      ]);
+      const plansData = await paymentService.getPlans();
+      if (plansData?.plans?.length) setPlans(plansData.plans);
+      if (plansData?.creditPacks?.length) setCreditPacks(plansData.creditPacks);
+    } catch (e) {
+      console.warn('Using default plans:', e);
+    }
 
-      setPlans(plansData.plans);
-      setCreditPacks(plansData.creditPacks);
+    try {
+      const overviewData = await paymentService.getMyBilling();
       setBillingOverview(overviewData);
+    } catch (e) {
+      // User may not have active paid billing yet
+    }
+
+    try {
+      const invoicesData = await paymentService.getMyInvoices();
       setInvoices(invoicesData);
-    } catch (err: any) {
-      console.error('Failed to load billing data:', err);
+    } catch (e) {
+      // No invoices yet
     } finally {
       setLoading(false);
     }
