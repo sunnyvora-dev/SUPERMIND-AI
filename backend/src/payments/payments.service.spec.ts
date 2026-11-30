@@ -130,7 +130,7 @@ describe('PaymentsService — Comprehensive Payment Gateway Test Suite', () => {
         billingCycle: 'MONTHLY',
       });
 
-      expect(res.order.amount).toBe(2499);
+      expect(res.order.amount).toBe(999);
       expect(res.order.currency).toBe('INR');
       expect(res.order.planId).toBe('PRO');
       expect(res.order.status).toBe('PENDING');

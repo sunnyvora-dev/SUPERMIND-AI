@@ -845,7 +845,7 @@ export const LandingPage: React.FC = () => {
           <div className="p-5 sm:p-8 rounded-2xl liquid-glass-card space-y-6 flex flex-col justify-between shadow-lg hover:border-white/30 transition-all">
             <div className="space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-slate-400">Starter</div>
-              <div className="text-3xl font-sans font-bold text-white">$9 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
+              <div className="text-3xl font-sans font-bold text-white">₹499 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> 500k Monthly Tokens</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> Gemini & DeepSeek Routing</li>
@@ -867,7 +867,7 @@ export const LandingPage: React.FC = () => {
                 <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Pro Intelligence</span>
                 <span className="px-2 py-0.5 rounded-full bg-cyan-400 text-black text-[9px] font-mono font-bold uppercase">Popular</span>
               </div>
-              <div className="text-3xl font-sans font-bold text-white">$29 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
+              <div className="text-3xl font-sans font-bold text-white">₹999 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
               <ul className="space-y-2.5 text-xs text-white">
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> 5M Monthly Tokens</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> Multi-Model Consensus Engine</li>
@@ -887,9 +887,9 @@ export const LandingPage: React.FC = () => {
           <div className="p-5 sm:p-8 rounded-2xl liquid-glass-card space-y-6 flex flex-col justify-between shadow-lg hover:border-white/30 transition-all">
             <div className="space-y-4">
               <div className="text-xs font-mono uppercase tracking-wider text-slate-400">Enterprise</div>
-              <div className="text-3xl font-sans font-bold text-white">$99 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
+              <div className="text-3xl font-sans font-bold text-white">₹3,999 <span className="text-xs text-slate-400 font-normal">/ mo</span></div>
               <ul className="space-y-2.5 text-xs text-slate-300">
-                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> 500M Monthly Tokens</li>
+                <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> 50M Monthly Tokens</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> Dedicated Supervisor SLA</li>
                 <li className="flex items-center gap-2"><Check className="h-4 w-4 text-cyan-400 shrink-0" /> Custom Model Fine-Tuning & Private Endpoints</li>
               </ul>
