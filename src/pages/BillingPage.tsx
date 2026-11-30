@@ -5,24 +5,18 @@ import {
   Check,
   ShieldCheck,
   Clock,
-  Download,
-  AlertCircle,
-  FileText,
-  ChevronRight,
-  Sparkles,
   RefreshCw,
-  XCircle,
   CheckCircle,
+  FileText,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
   paymentService,
   PlanItem,
-  CreditPackItem,
   BillingOverviewResponse,
   InvoiceDetail,
   DEFAULT_PLANS,
-  DEFAULT_CREDIT_PACKS,
 } from '../services/paymentService';
 import { CheckoutModal } from '../components/billing/CheckoutModal';
 import { InvoiceModal } from '../components/billing/InvoiceModal';
@@ -30,21 +24,19 @@ import { InvoiceModal } from '../components/billing/InvoiceModal';
 export const BillingPage: React.FC = () => {
   const { user } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'plans' | 'credits' | 'invoices' | 'settings'>('plans');
+  const [activeTab, setActiveTab] = useState<'plans' | 'invoices' | 'settings'>('plans');
   const [billingCycle, setBillingCycle] = useState<'MONTHLY' | 'ANNUAL'>('ANNUAL');
 
-  // Initialize with DEFAULT_PLANS & DEFAULT_CREDIT_PACKS so plans are ALWAYS visible
+  // Initialize with DEFAULT_PLANS so plans are ALWAYS immediately visible
   const [plans, setPlans] = useState<PlanItem[]>(DEFAULT_PLANS);
-  const [creditPacks, setCreditPacks] = useState<CreditPackItem[]>(DEFAULT_CREDIT_PACKS);
   const [billingOverview, setBillingOverview] = useState<BillingOverviewResponse | null>(null);
   const [invoices, setInvoices] = useState<InvoiceDetail[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Modal States
   const [checkoutProduct, setCheckoutProduct] = useState<{
-    type: 'SUBSCRIPTION' | 'CREDIT_PACK';
-    plan?: PlanItem;
-    pack?: CreditPackItem;
+    type: 'SUBSCRIPTION';
+    plan: PlanItem;
     billingCycle?: 'MONTHLY' | 'ANNUAL';
   } | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<InvoiceDetail | null>(null);
@@ -58,7 +50,6 @@ export const BillingPage: React.FC = () => {
       setLoading(true);
       const plansData = await paymentService.getPlans();
       if (plansData?.plans?.length) setPlans(plansData.plans);
-      if (plansData?.creditPacks?.length) setCreditPacks(plansData.creditPacks);
     } catch (e) {
       console.warn('Using default plans:', e);
     }
@@ -101,6 +92,9 @@ export const BillingPage: React.FC = () => {
   };
 
   const currentTier = user?.tier || 'FREE_TRIAL';
+  const monthlyTokens = billingOverview?.planMonthlyTokens || user?.tokenBudget || 100000;
+  const tokensUsed = user?.tokensUsed || 0;
+  const usagePercent = Math.min(100, Math.round((tokensUsed / monthlyTokens) * 100));
 
   return (
     <div className="p-4 md:p-8 max-w-6xl mx-auto space-y-8 text-left">
@@ -109,14 +103,14 @@ export const BillingPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 rounded border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-500">
-              Billing & Entitlements
+              Subscription & Entitlements
             </span>
           </div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Workspace Subscriptions & Usage
+            Subscription Plans & Quotas
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Manage your AI routing plans, token balances, and tax-compliant Indian GST invoices.
+            Manage your AI reasoning tier, monthly quota limits, and tax-compliant Indian GST invoices.
           </p>
         </div>
 
@@ -140,25 +134,34 @@ export const BillingPage: React.FC = () => {
             {billingOverview?.planName || currentTier}
           </div>
           <div className="text-[11px] text-slate-500">
-            {billingOverview?.planMonthlyTokens.toLocaleString()} included tokens/month
+            {monthlyTokens.toLocaleString()} included tokens / month
+          </div>
+        </div>
+
+        <div className="liquid-glass-card rounded-2xl p-5 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-amber-500" /> Monthly Quota Usage
+            </span>
+            <span className="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300">
+              {usagePercent}%
+            </span>
+          </div>
+          <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-sky-500 to-cyan-400 rounded-full transition-all duration-300"
+              style={{ width: `${usagePercent}%` }}
+            />
+          </div>
+          <div className="flex justify-between text-[11px] text-slate-500">
+            <span>{tokensUsed.toLocaleString()} used</span>
+            <span>{monthlyTokens.toLocaleString()} capacity</span>
           </div>
         </div>
 
         <div className="liquid-glass-card rounded-2xl p-5 space-y-1">
           <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-amber-500" /> Purchased Credit Balance
-          </div>
-          <div className="text-xl font-bold text-slate-900 dark:text-white">
-            {(billingOverview?.creditWallet.balance || 0).toLocaleString()} <span className="text-xs font-normal text-slate-400">tokens</span>
-          </div>
-          <div className="text-[11px] text-slate-500">
-            Lifetime purchased: {(billingOverview?.creditWallet.lifetimePurchased || 0).toLocaleString()}
-          </div>
-        </div>
-
-        <div className="liquid-glass-card rounded-2xl p-5 space-y-1">
-          <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-emerald-500" /> Current Period Expiry
+            <Clock className="w-4 h-4 text-emerald-500" /> Subscription Period
           </div>
           <div className="text-base font-bold text-slate-900 dark:text-white">
             {billingOverview?.subscription.currentPeriodEnd
@@ -167,12 +170,12 @@ export const BillingPage: React.FC = () => {
                   month: 'short',
                   year: 'numeric',
                 })
-              : 'Lifetime Free Access'}
+              : 'Lifetime Free Trial'}
           </div>
           <div className="text-[11px] text-slate-500">
             {billingOverview?.subscription.cancelAtPeriodEnd
               ? 'Cancels at end of cycle'
-              : 'Auto-renews via standard gateway'}
+              : 'Auto-renews via payment gateway'}
           </div>
         </div>
       </div>
@@ -188,16 +191,6 @@ export const BillingPage: React.FC = () => {
           }`}
         >
           Subscription Plans
-        </button>
-        <button
-          onClick={() => setActiveTab('credits')}
-          className={`pb-3 px-4 text-xs font-bold transition-all border-b-2 cursor-pointer ${
-            activeTab === 'credits'
-              ? 'border-sky-500 text-sky-500'
-              : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-          }`}
-        >
-          Token Addon Packs
         </button>
         <button
           onClick={() => setActiveTab('invoices')}
@@ -245,7 +238,7 @@ export const BillingPage: React.FC = () => {
             <span className={`text-xs font-semibold flex items-center gap-1.5 ${billingCycle === 'ANNUAL' ? 'text-slate-900 dark:text-white' : 'text-slate-500'}`}>
               <span>Annual Billing</span>
               <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">
-                Save 17%
+                Save ~17%
               </span>
             </span>
           </div>
@@ -330,76 +323,7 @@ export const BillingPage: React.FC = () => {
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/* TAB 2: TOKEN ADDON PACKS */}
-      {/* ------------------------------------------------------------- */}
-      {activeTab === 'credits' && (
-        <div className="space-y-6">
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white">
-                Never Run Out of Reasoning Quota
-              </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Add extra tokens to your workspace anytime. Token booster packs never expire and roll over indefinitely.
-              </div>
-            </div>
-            <div className="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 shrink-0">
-              <Zap className="w-4 h-4 text-amber-500" />
-              <div className="text-xs">
-                <span className="text-slate-500">Current Balance: </span>
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {(billingOverview?.creditWallet.balance || 0).toLocaleString()} tokens
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {creditPacks.map((pack) => (
-              <div
-                key={pack.id}
-                className={`liquid-glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4 relative ${
-                  pack.isPopular ? 'border-sky-500/60 ring-1 ring-sky-500/30' : ''
-                }`}
-              >
-                {pack.isPopular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 text-white text-[10px] font-bold shadow-md shadow-sky-500/20 uppercase tracking-wider">
-                    Recommended
-                  </div>
-                )}
-
-                <div>
-                  <div className="text-xs font-bold text-sky-500">{pack.name}</div>
-                  <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
-                    +{pack.tokenAmount.toLocaleString()}
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-1">{pack.description}</div>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 dark:border-white/5">
-                  <div className="text-lg font-bold text-slate-900 dark:text-white mb-3">
-                    ₹{pack.priceInr.toLocaleString()}
-                  </div>
-                  <button
-                    onClick={() =>
-                      setCheckoutProduct({
-                        type: 'CREDIT_PACK',
-                        pack,
-                      })
-                    }
-                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-bold text-xs shadow-md shadow-sky-500/20 hover:from-sky-600 hover:to-cyan-600 active:scale-[0.99] transition-all cursor-pointer"
-                  >
-                    Top Up Now
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ------------------------------------------------------------- */}
-      {/* TAB 3: INVOICES & TRANSACTIONS */}
+      {/* TAB 2: INVOICES & TRANSACTIONS */}
       {/* ------------------------------------------------------------- */}
       {activeTab === 'invoices' && (
         <div className="space-y-4">
@@ -410,7 +334,7 @@ export const BillingPage: React.FC = () => {
                   <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500 uppercase tracking-wider text-[10px] bg-slate-50/50 dark:bg-white/5">
                     <th className="py-3 px-4 font-bold">Invoice Number</th>
                     <th className="py-3 px-4 font-bold">Date</th>
-                    <th className="py-3 px-4 font-bold">Description</th>
+                    <th className="py-3 px-4 font-bold">Subscription Plan</th>
                     <th className="py-3 px-4 font-bold">Amount</th>
                     <th className="py-3 px-4 font-bold">Status</th>
                     <th className="py-3 px-4 font-bold text-right">Action</th>
@@ -437,9 +361,7 @@ export const BillingPage: React.FC = () => {
                           })}
                         </td>
                         <td className="py-3 px-4 text-slate-700 dark:text-slate-300">
-                          {inv.order?.type === 'SUBSCRIPTION'
-                            ? `Plan: ${inv.order.planId}`
-                            : `Token Pack: ${inv.order?.creditAmount?.toLocaleString()}`}
+                          {inv.order?.planId || 'Plan Subscription'}
                         </td>
                         <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
                           {inv.currency === 'INR' ? '₹' : '$'}{inv.totalAmount.toLocaleString()}
@@ -473,7 +395,7 @@ export const BillingPage: React.FC = () => {
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/* TAB 4: SUBSCRIPTION SETTINGS */}
+      {/* TAB 3: SUBSCRIPTION SETTINGS */}
       {/* ------------------------------------------------------------- */}
       {activeTab === 'settings' && (
         <div className="space-y-6">
