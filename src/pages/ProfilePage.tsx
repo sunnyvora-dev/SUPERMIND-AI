@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
 import { Button } from '../components/ui/Button';
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 
 export const ProfilePage: React.FC = () => {
+  const navigate = useNavigate();
   const { user, updateProfile } = useAuth();
   const { showToast } = useChat();
 
@@ -126,12 +128,12 @@ export const ProfilePage: React.FC = () => {
           </Button>
 
           <Button
-            onClick={() => setIsPlanModalOpen(true)}
+            onClick={() => navigate('/billing')}
             size="sm"
             variant="primary"
             className="flex items-center gap-1.5 cursor-pointer"
           >
-            <Crown className="h-3.5 w-3.5 text-[#C7D83D]" /> Upgrade Plan
+            <Crown className="h-3.5 w-3.5 text-[#C7D83D]" /> Manage / Upgrade Plan
           </Button>
         </div>
       </div>

@@ -28,7 +28,7 @@ export const DashboardPage: React.FC = () => {
           <span className="text-[#DCD6CA] dark:text-[#33312B]">•</span>
           <span className="text-[#F05A3C] font-semibold flex items-center gap-1">
             <Zap className="h-3 w-3" />
-            {user?.planTier || 'Pro'} Tier
+            {user?.planTier || 'Free Trial'} Tier
           </span>
         </div>
 
